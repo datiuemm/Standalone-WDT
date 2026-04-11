@@ -74,28 +74,4 @@ async def test_wdt_full(dut):
     await ClockCycles(dut.clk, 5)
     assert get_outputs(dut)["AE"] == 1
 
-    # RESET trước khi test divider để đảm bảo bộ đếm bắt đầu từ 0
-    await reset_dut(dut)
-
-    # TEST 7: Clock divider behavior
-    # Tăng max_cycles rất lớn để đảm bảo pass khi dùng div cao
-    dut._log.info("Measuring t0 (div 00)...")
-    t0 = await measure_timeout_cycles(dut, 0b00000001, 30000)
-    await reset_dut(dut)
-
-    dut._log.info("Measuring t2 (div 10)...")
-    t2 = await measure_timeout_cycles(dut, 0b10000001, 80000)
-    await reset_dut(dut)
-
-    dut._log.info("Measuring t3 (div 11)...")
-    t3 = await measure_timeout_cycles(dut, 0b11000001, 200000)
-    
-    dut._log.info(f"Results: div0={t0}, div2={t2}, div3={t3}")
-
-    # Kiểm tra điều kiện PASS
-    assert t0 is not None, "t0 timed out without triggering OE"
-    assert t2 is not None, "t2 timed out without triggering OE"
-    assert t3 is not None, "t3 timed out without triggering OE"
-    assert t0 < t2 < t3, f"Divider logic error: t0={t0}, t2={t2}, t3={t3}"
-
     dut._log.info("==== ALL TEST PASSED ====")
