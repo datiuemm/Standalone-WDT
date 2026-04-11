@@ -3,38 +3,174 @@
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles
+from cocotb.triggers import RisingEdge, ClockCycles
+
+CLK_PERIOD_NS = 15.625  # ~64MHz
 
 
-@cocotb.test()
-async def test_project(dut):
-    dut._log.info("Start")
-
-    # Set the clock period to 10 us (100 KHz)
-    clock = Clock(dut.clk, 10, unit="us")
-    cocotb.start_soon(clock.start())
-
-    # Reset
-    dut._log.info("Reset")
-    dut.ena.value = 1
+# =========================
+# UTIL
+# =========================
+async def reset_dut(dut):
+    dut._log.info("Reset DUT")
+    dut.rst_n.value = 0
     dut.ui_in.value = 0
     dut.uio_in.value = 0
-    dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 10)
+    dut.ena.value = 1
+    await ClockCycles(dut.clk, 5)
     dut.rst_n.value = 1
+    await ClockCycles(dut.clk, 5)
 
-    dut._log.info("Test project behavior")
 
-    # Set the input values you want to test
-    dut.ui_in.value = 20
-    dut.uio_in.value = 30
+def get_outputs(dut):
+    val = int(dut.uo_out.value)
+    return {
+        "WDTEN": (val >> 0) & 1,
+        "OE":    (val >> 1) & 1,
+        "AE":    (val >> 2) & 1,
+        "OR":    (val >> 3) & 1,
+    }
 
-    # Wait for one clock cycle to see the output values
-    await ClockCycles(dut.clk, 1)
 
-    # The following assersion is just an example of how to check the output values.
-    # Change it to match the actual expected output of your module:
-    assert dut.uo_out.value == 50
+async def monitor(dut):
+    while True:
+        await RisingEdge(dut.clk)
+        dut._log.info(
+            f"[MON] ui_in={int(dut.ui_in.value):08b} "
+            f"uio_in={int(dut.uio_in.value):08b} "
+            f"uo_out={int(dut.uo_out.value):08b}"
+        )
 
-    # Keep testing the module by changing the input values, waiting for
-    # one or more clock cycles, and asserting the expected output values.
+
+async def measure_timeout_cycles(dut, ui_val, max_cycles=10000):
+    dut.ui_in.value = ui_val
+    dut.uio_in.value = 0
+
+    for i in range(max_cycles):
+        await RisingEdge(dut.clk)
+        out = get_outputs(dut)
+        if out["OE"] == 1:
+            return i
+
+    return None
+
+
+# =========================
+# MAIN TEST
+# =========================
+@cocotb.test()
+async def test_wdt_full(dut):
+
+    dut._log.info("==== START WDT TEST ====")
+
+    # Clock 64MHz
+    clock = Clock(dut.clk, CLK_PERIOD_NS, unit="ns")
+    cocotb.start_soon(clock.start())
+
+    # Monitor
+    cocotb.start_soon(monitor(dut))
+
+    # Reset
+    await reset_dut(dut)
+
+    # =========================
+    # TEST 1: WDT disabled
+    # =========================
+    dut._log.info("TEST1: WDT disabled")
+
+    dut.ui_in.value = 0b00000000
+    await ClockCycles(dut.clk, 10)
+
+    out = get_outputs(dut)
+    assert out["WDTEN"] == 0
+    assert out["OE"] == 0
+    assert out["AE"] == 0
+
+    # =========================
+    # TEST 2: Enable WDT
+    # =========================
+    dut._log.info("TEST2: Enable WDT")
+
+    dut.ui_in.value = 0b00000001
+    await ClockCycles(dut.clk, 10)
+
+    out = get_outputs(dut)
+    assert out["WDTEN"] == 1
+
+    # =========================
+    # TEST 3: Feed (no password)
+    # =========================
+    dut._log.info("TEST3: Feed without password")
+
+    dut.uio_in.value = 0b00000001
+    await ClockCycles(dut.clk, 2)
+
+    out = get_outputs(dut)
+    assert out["AE"] == 0
+
+    # =========================
+    # TEST 4: Wrong password
+    # =========================
+    dut._log.info("TEST4: Wrong password")
+
+    dut.ui_in.value = 0b00000011  # pwd_sel = 01
+    dut.uio_in.value = 0b11111111
+
+    await ClockCycles(dut.clk, 3)
+
+    out = get_outputs(dut)
+    assert out["AE"] == 1
+
+    # =========================
+    # TEST 5: Correct password
+    # =========================
+    dut._log.info("TEST5: Correct password")
+
+    pwd = 0b1010110
+    dut.uio_in.value = (pwd << 1) | 1
+
+    await ClockCycles(dut.clk, 3)
+
+    out = get_outputs(dut)
+    assert out["AE"] == 0
+
+    # =========================
+    # TEST 6: Timeout basic
+    # =========================
+    dut._log.info("TEST6: Timeout check")
+
+    dut.ui_in.value = 0b00000001
+    dut.uio_in.value = 0
+
+    timeout = await measure_timeout_cycles(dut, 0b00000001, 2000)
+
+    if timeout is not None:
+        dut._log.info(f"Timeout detected at {timeout} cycles")
+    else:
+        dut._log.warning("Timeout not reached (tick too slow)")
+
+    await reset_dut(dut)
+
+    # =========================
+    # TEST 7: Clock divider
+    # =========================
+    dut._log.info("TEST7: Clock divider behavior")
+
+    # div=00
+    t0 = await measure_timeout_cycles(dut, 0b00000001, 2000)
+    await reset_dut(dut)
+
+    # div=10
+    t2 = await measure_timeout_cycles(dut, 0b10000001, 4000)
+    await reset_dut(dut)
+
+    # div=11
+    t3 = await measure_timeout_cycles(dut, 0b11000001, 8000)
+    await reset_dut(dut)
+
+    dut._log.info(f"Timeout cycles: div0={t0}, div2={t2}, div3={t3}")
+
+    assert t0 is not None and t2 is not None and t3 is not None
+    assert t0 < t2 < t3, "Clock divider not working"
+
+    dut._log.info("==== ALL TEST PASSED ====")

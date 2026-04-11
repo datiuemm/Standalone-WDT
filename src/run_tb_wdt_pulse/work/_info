@@ -1,0 +1,69 @@
+m255
+K4
+z2
+Z0 !s99 nomlopt
+R0
+R0
+!s11f vlog 2021.2_1 2021.05, May 15 2021
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z1 d/home/datiuemm/Standalone-WDT/src/run_tb_wdt_pulse
+T_opt
+Z2 !s110 1775925888
+V0M^kiFdh>DHC:Y[=z;2Ch1
+04 15 4 work tb_wdt_pulse_ok fast 0
+=1-f83441ff57cb-69da7a80-2fb8e-31656
+!s124 OEM100
+o-quiet -auto_acc_if_foreign -work work +acc
+Z3 tCvgOpt 0
+n@_opt
+OL;O;2021.2_1;73
+vtb_wdt_pulse_ok
+R2
+!i10b 1
+!s100 8z[6EYWBdglzKB3;lF`Jj3
+I8gQCkZcFG1NkG3D2AoIP20
+R1
+w1775925884
+8tb_wdt_pulse_ok.v
+Ftb_wdt_pulse_ok.v
+!i122 5
+L0 4 88
+Z4 VDg1SIo80bB@j0V0VzS_@n1
+Z5 OL;L;2021.2_1;73
+r1
+!s85 0
+31
+Z6 !s108 1775925887.000000
+!s107 tb_wdt_pulse_ok.v|
+!s90 tb_wdt_pulse_ok.v|
+!i113 0
+Z7 o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R3
+vWDT32_core
+!s110 1775925887
+!i10b 1
+!s100 aI@dRES5;KAZ8:nXQ2@cB3
+In4gNHdb3J@<Y=HHdZ@T5Y0
+R1
+w1775925801
+8../WDT32_core.v
+F../WDT32_core.v
+!i122 4
+L0 4 38
+R4
+R5
+r1
+!s85 0
+31
+R6
+!s107 ../WDT32_core.v|
+!s90 ../WDT32_core.v|
+!i113 0
+R7
+R3
+n@w@d@t32_core

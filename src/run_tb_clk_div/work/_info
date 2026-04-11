@@ -1,0 +1,66 @@
+m255
+K4
+z2
+!s99 nomlopt
+!s11f vlog 2021.2_1 2021.05, May 15 2021
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 d/home/datiuemm/Standalone-WDT/src/run_tb_clk_div
+T_opt
+Z1 !s110 1775925172
+VXWLC_7RF18_377R3WN5e73
+04 10 4 work tb_clk_div fast 0
+=1-f83441ff57cb-69da77b4-b723f-2f61d
+!s124 OEM100
+o-quiet -auto_acc_if_foreign -work work +acc
+Z2 tCvgOpt 0
+n@_opt
+OL;O;2021.2_1;73
+vclk_div
+R1
+!i10b 1
+!s100 IGf29IAB:OC^4GOahQLQ^0
+IA8N6`ARVS]ESz]>Q<BC4K0
+R0
+w1775924581
+8../clk_div.v
+F../clk_div.v
+!i122 0
+L0 1 32
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+Z4 OL;L;2021.2_1;73
+r1
+!s85 0
+31
+Z5 !s108 1775925172.000000
+!s107 ../clk_div.v|
+!s90 ../clk_div.v|
+!i113 0
+Z6 o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R2
+vtb_clk_div
+R1
+!i10b 1
+!s100 hkRPLJDaPJQ__@RWLbdC30
+IKJRXE?_Yo2c6k@HKFM1o82
+R0
+w1775924998
+8tb_clk_div.v
+Ftb_clk_div.v
+!i122 1
+L0 4 55
+R3
+R4
+r1
+!s85 0
+31
+R5
+!s107 tb_clk_div.v|
+!s90 tb_clk_div.v|
+!i113 0
+R6
+R2

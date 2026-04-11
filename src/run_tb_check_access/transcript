@@ -1,0 +1,86 @@
+# do run_tb_check_access.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Errors: 0, Warnings: 1
+# QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+# Start time: 00:54:08 on Apr 12,2026
+# vlog ../check_access.v 
+# -- Compiling module check_access
+# 
+# Top level modules:
+# 	check_access
+# End time: 00:54:08 on Apr 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+# Start time: 00:54:08 on Apr 12,2026
+# vlog -sv tb_check_access.sv 
+# -- Compiling module tb_check_access
+# 
+# Top level modules:
+# 	tb_check_access
+# End time: 00:54:08 on Apr 12,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim tb_check_access 
+# Start time: 00:54:08 on Apr 12,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# //  Questa Sim-64
+# //  Version 2021.2_1 linux_x86_64 May 15 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_check_access(fast)
+# Loading work.check_access(fast)
+# 
+# --- SYSTEM RESET DONE ---
+# 
+# Testing Mode 00: Direct Access...
+# [PASS] t=26000 | SEL=00 | IN=00000001 | DUT_FIB=  1 | F=1 AE=0
+# [PASS] t=27000 | SEL=00 | IN=11111110 | DUT_FIB=  1 | F=0 AE=0
+# 
+# Testing Mode 01: Static Password (Default=86)...
+# [PASS] t=36000 | SEL=01 | IN=10101101 | DUT_FIB=  2 | F=1 AE=0
+# [PASS] t=37000 | SEL=01 | IN=00000001 | DUT_FIB=  2 | F=0 AE=1
+# [PASS] t=38000 | SEL=01 | IN=00000000 | DUT_FIB=  2 | F=0 AE=0
+# 
+# Testing Mode 11: Fibonacci Sequence...
+# [PASS] t=51000 | SEL=11 | IN=00000111 | DUT_FIB=  3 | F=1 AE=0
+# [PASS] t=52000 | SEL=11 | IN=11111001 | DUT_FIB=  3 | F=0 AE=1
+# [PASS] t=61000 | SEL=11 | IN=00001011 | DUT_FIB=  5 | F=1 AE=0
+# [PASS] t=62000 | SEL=11 | IN=11110101 | DUT_FIB=  5 | F=0 AE=1
+# [PASS] t=71000 | SEL=11 | IN=00010001 | DUT_FIB=  8 | F=1 AE=0
+# [PASS] t=72000 | SEL=11 | IN=11101111 | DUT_FIB=  8 | F=0 AE=1
+# [PASS] t=81000 | SEL=11 | IN=00011011 | DUT_FIB= 13 | F=1 AE=0
+# [PASS] t=82000 | SEL=11 | IN=11100101 | DUT_FIB= 13 | F=0 AE=1
+# [PASS] t=91000 | SEL=11 | IN=00101011 | DUT_FIB= 21 | F=1 AE=0
+# [PASS] t=92000 | SEL=11 | IN=11010101 | DUT_FIB= 21 | F=0 AE=1
+# [PASS] t=101000 | SEL=11 | IN=01000101 | DUT_FIB= 34 | F=1 AE=0
+# [PASS] t=102000 | SEL=11 | IN=10111011 | DUT_FIB= 34 | F=0 AE=1
+# [PASS] t=111000 | SEL=11 | IN=01101111 | DUT_FIB= 55 | F=1 AE=0
+# [PASS] t=112000 | SEL=11 | IN=10010001 | DUT_FIB= 55 | F=0 AE=1
+# [PASS] t=121000 | SEL=11 | IN=10110011 | DUT_FIB= 89 | F=1 AE=0
+# [PASS] t=122000 | SEL=11 | IN=01001101 | DUT_FIB= 89 | F=0 AE=1
+# [PASS] t=131000 | SEL=11 | IN=00000011 | DUT_FIB=  1 | F=1 AE=0
+# [PASS] t=132000 | SEL=11 | IN=11111101 | DUT_FIB=  1 | F=0 AE=1
+# [PASS] t=141000 | SEL=11 | IN=00000011 | DUT_FIB=  1 | F=1 AE=0
+# [PASS] t=142000 | SEL=11 | IN=11111101 | DUT_FIB=  1 | F=0 AE=1
+# 
+# ==================================
+# FINAL REPORT
+# TOTAL TESTS: 25
+# PASSED     : 25
+# FAILED     : 0
+# ==================================
+# 
+# ** Note: $finish    : tb_check_access.sv(121)
+#    Time: 145 ns  Iteration: 1  Instance: /tb_check_access
+# End time: 00:54:10 on Apr 12,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0

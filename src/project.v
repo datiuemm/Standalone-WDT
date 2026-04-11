@@ -17,26 +17,67 @@ module tt_um_CFG_WDT (
 );
   wire WDTEN;
   wire WDTTO;
+  wire OE;
+  wire AE;
+  wire [1:0] div;
+  wire tick;
+  wire [31:0] WDTLOAD;
+  wire [1:0] pwd_sel;
+  wire [7:0] PWD;
+  wire [2:0] time_sel;
   wire WDTFEED;
   // All output pins must be assigned. If not used, assign to 0.
-  assign uo_out [7:1]   = 7'b1;  // Example: ou_out is the sum of ui_in and uio_in
+  assign uo_out [7:4]   = 4'b1;  // Example: ou_out is the sum of ui_in and uio_in
   assign uio_out = 0;
   assign uio_oe  = 0;
 
   assign WDTEN = ui_in [0];
-  assign WDTFEED = ui_in [1];
-  assign uo_out [0] = WDTTO;
+  assign pwd_sel = ui_in [2:1];
+  assign time_sel = ui_in [5:3];
+  assign div = ui_in [7:6];
+
+  assign PWD = uio_in [7:0];
+  assign uo_out [0] = WDTEN;
+  assign uo_out [1] = OE;
+  assign uo_out [2] = AE;
+  assign uo_out [3] = OE || AE;
+
+  time_setting inst_time_setting (
+    .div (div),
+    .time_sel (time_sel),
+
+    .WDTLOAD (WDTLOAD)
+  );
+
+  check_access inst_check_access (
+    .clk (clk),
+    .rst_n (rst_n),  
+    .pwd_feed (PWD),
+    .pwd_sel (pwd_sel),
+
+    .WDTFEED (WDTFEED),
+    .AE (AE)
+  );
+
+  clk_div inst_clk_div (
+    .clk (clk),
+    .rst_n (rst_n),    
+    .div (div),
+
+    .tick (tick)
+  );
 
   WDT32_core inst_WDT_core (
     .clk (clk),
     .rst_n (rst_n),
     .WDTEN (WDTEN),
-    .WDTLOAD (32'b1),
+    .WDTLOAD (WDTLOAD),
     .WDTFEED (WDTFEED),
+    .tick (tick),
 
-    .WDTTO (WDTTO)
+    .WDTTO (OE)
   );
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, 1'b0, ui_in [7:2],uio_in};
+  wire _unused = &{ena, 1'b0};
 
 endmodule

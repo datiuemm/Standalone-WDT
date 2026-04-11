@@ -1,0 +1,118 @@
+# do test_div_clock.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Errors: 0, Warnings: 1
+# QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+# Start time: 23:23:06 on Apr 11,2026
+# vlog ../clk_div.v tb_clk_div.v 
+# -- Compiling module clk_div
+# -- Compiling module tb_clk_div
+# 
+# Top level modules:
+# 	tb_clk_div
+# End time: 23:23:06 on Apr 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" work.tb_clk_div 
+# Start time: 23:23:06 on Apr 11,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# //  Questa Sim-64
+# //  Version 2021.2_1 linux_x86_64 May 15 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_clk_div(fast)
+# Loading work.clk_div(fast)
+# Time=86000 ns | div=00 | period=85.943000 ns | freq=11.635619 MHz
+# Time=117000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=148000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=180000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=211000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=242000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=273000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=305000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=336000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=367000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=398000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=430000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=461000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=492000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=523000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=555000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=586000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=617000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=648000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=680000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=711000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=742000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=773000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=805000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=836000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=867000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=898000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=930000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=961000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=992000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1024000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1055000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1086000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1117000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1149000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1180000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1211000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1242000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1274000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1305000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1336000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1367000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1399000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1430000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1461000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1492000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1524000 ns | div=00 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1555000 ns | div=01 | period=31.252000 ns | freq=31.997952 MHz
+# Time=1602000 ns | div=01 | period=46.878000 ns | freq=21.331968 MHz
+# Time=1664000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=1727000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=1789000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=1852000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=1914000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=1977000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=2039000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=2102000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=2164000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=2227000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=2289000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=2352000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=2414000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=2477000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=2539000 ns | div=01 | period=62.504000 ns | freq=15.998976 MHz
+# Time=2633000 ns | div=10 | period=93.756000 ns | freq=10.665984 MHz
+# Time=2758000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=2883000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=3008000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=3133000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=3258000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=3383000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=3508000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=3633000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=3758000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=3883000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=4008000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=4133000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=4258000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=4383000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=4508000 ns | div=10 | period=125.008000 ns | freq=7.999488 MHz
+# Time=5571000 ns | div=11 | period=1062.568000 ns | freq=0.941116 MHz
+# Time=6571000 ns | div=11 | period=1000.064000 ns | freq=0.999936 MHz
+# ** Note: $finish    : tb_clk_div.v(53)
+#    Time: 7550 ns  Iteration: 0  Instance: /tb_clk_div
+# End time: 23:23:07 on Apr 11,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

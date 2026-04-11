@@ -1,0 +1,292 @@
+# do run_tb_wdt_system.do
+# QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+# Start time: 23:53:40 on Apr 11,2026
+# vlog ../clk_div.v 
+# -- Compiling module clk_div
+# 
+# Top level modules:
+# 	clk_div
+# End time: 23:53:40 on Apr 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+# Start time: 23:53:40 on Apr 11,2026
+# vlog ../WDT32_core.v 
+# -- Compiling module WDT32_core
+# 
+# Top level modules:
+# 	WDT32_core
+# End time: 23:53:40 on Apr 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+# Start time: 23:53:40 on Apr 11,2026
+# vlog tb_wdt_system.v 
+# -- Compiling module tb_wdt_system
+# 
+# Top level modules:
+# 	tb_wdt_system
+# End time: 23:53:40 on Apr 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" work.tb_wdt_system 
+# Start time: 23:53:40 on Apr 11,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 2021.2_1 linux_x86_64 May 15 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_wdt_system(fast)
+# Loading work.clk_div(fast)
+# Loading work.WDT32_core(fast)
+# === WDT SYSTEM TEST (64MHz) START ===
+# MONITOR: t=102000 | tick=1 | WDTMR=10 | WDTTO=0
+# Time=117000 TICK[1]: DEC 10 -> 9
+# MONITOR: t=133000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=148000 TICK[2]: DEC 9 -> 8
+# MONITOR: t=164000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=180000 TICK[3]: DEC 8 -> 7
+# MONITOR: t=195000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=211000 TICK[4]: DEC 7 -> 6
+# MONITOR: t=227000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=242000 TICK[5]: DEC 6 -> 5
+# MONITOR: t=258000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=273000 TICK[6]: DEC 5 -> 4
+# MONITOR: t=289000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=305000 TICK[7]: DEC 4 -> 3
+# MONITOR: t=320000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=336000 TICK[8]: DEC 3 -> 2
+# MONITOR: t=352000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=367000 TICK[9]: DEC 2 -> 1
+# MONITOR: t=383000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=398000 TICK[10]: TIMEOUT + RELOAD
+# MONITOR: t=414000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=430000 TICK[11]: DEC 10 -> 9
+# MONITOR: t=445000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=461000 TICK[12]: DEC 9 -> 8
+# MONITOR: t=477000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=492000 TICK[13]: DEC 8 -> 7
+# MONITOR: t=508000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=523000 TICK[14]: DEC 7 -> 6
+# MONITOR: t=539000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=555000 TICK[15]: DEC 6 -> 5
+# MONITOR: t=570000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=586000 TICK[16]: DEC 5 -> 4
+# MONITOR: t=602000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=617000 TICK[17]: DEC 4 -> 3
+# MONITOR: t=633000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=648000 TICK[18]: DEC 3 -> 2
+# MONITOR: t=664000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=680000 TICK[19]: DEC 2 -> 1
+# MONITOR: t=695000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=711000 TICK[20]: TIMEOUT + RELOAD
+# MONITOR: t=727000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=742000 TICK[21]: DEC 10 -> 9
+# MONITOR: t=758000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=773000 TICK[22]: DEC 9 -> 8
+# MONITOR: t=789000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=805000 TICK[23]: DEC 8 -> 7
+# MONITOR: t=820000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=836000 TICK[24]: DEC 7 -> 6
+# MONITOR: t=852000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=867000 TICK[25]: DEC 6 -> 5
+# MONITOR: t=883000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=898000 TICK[26]: DEC 5 -> 4
+# MONITOR: t=914000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=930000 TICK[27]: DEC 4 -> 3
+# MONITOR: t=945000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=961000 TICK[28]: DEC 3 -> 2
+# MONITOR: t=977000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=992000 TICK[29]: DEC 2 -> 1
+# MONITOR: t=1008000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=1024000 TICK[30]: TIMEOUT + RELOAD
+# MONITOR: t=1039000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=1055000 TICK[31]: DEC 10 -> 9
+# MONITOR: t=1070000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=1086000 TICK[32]: DEC 9 -> 8
+# MONITOR: t=1102000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=1117000 TICK[33]: DEC 8 -> 7
+# MONITOR: t=1133000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=1149000 TICK[34]: DEC 7 -> 6
+# MONITOR: t=1164000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=1180000 TICK[35]: DEC 6 -> 5
+# MONITOR: t=1195000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=1211000 TICK[36]: DEC 5 -> 4
+# MONITOR: t=1227000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=1242000 TICK[37]: DEC 4 -> 3
+# MONITOR: t=1258000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=1274000 TICK[38]: DEC 3 -> 2
+# MONITOR: t=1289000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=1305000 TICK[39]: DEC 2 -> 1
+# MONITOR: t=1320000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=1336000 TICK[40]: TIMEOUT + RELOAD
+# MONITOR: t=1352000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=1367000 TICK[41]: DEC 10 -> 9
+# MONITOR: t=1383000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=1399000 TICK[42]: DEC 9 -> 8
+# MONITOR: t=1414000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=1430000 TICK[43]: DEC 8 -> 7
+# MONITOR: t=1445000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=1461000 TICK[44]: DEC 7 -> 6
+# MONITOR: t=1477000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=1492000 TICK[45]: DEC 6 -> 5
+# MONITOR: t=1508000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=1524000 TICK[46]: DEC 5 -> 4
+# MONITOR: t=1539000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=1555000 TICK[47]: DEC 4 -> 3
+# MONITOR: t=1570000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=1586000 TICK[48]: DEC 3 -> 2
+# MONITOR: t=1602000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=1617000 TICK[49]: DEC 2 -> 1
+# MONITOR: t=1633000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=1649000 TICK[50]: TIMEOUT + RELOAD
+# MONITOR: t=1664000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=1680000 TICK[51]: DEC 10 -> 9
+# MONITOR: t=1695000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=1711000 TICK[52]: DEC 9 -> 8
+# MONITOR: t=1727000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=1742000 TICK[53]: DEC 8 -> 7
+# MONITOR: t=1758000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=1774000 TICK[54]: DEC 7 -> 6
+# MONITOR: t=1789000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=1805000 TICK[55]: DEC 6 -> 5
+# MONITOR: t=1820000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=1836000 TICK[56]: DEC 5 -> 4
+# MONITOR: t=1852000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=1867000 TICK[57]: DEC 4 -> 3
+# MONITOR: t=1883000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=1899000 TICK[58]: DEC 3 -> 2
+# MONITOR: t=1914000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=1930000 TICK[59]: DEC 2 -> 1
+# MONITOR: t=1945000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=1961000 TICK[60]: TIMEOUT + RELOAD
+# MONITOR: t=1977000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=1992000 TICK[61]: DEC 10 -> 9
+# MONITOR: t=2008000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=2024000 TICK[62]: DEC 9 -> 8
+# MONITOR: t=2039000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=2055000 TICK[63]: DEC 8 -> 7
+# MONITOR: t=2070000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=2086000 TICK[64]: DEC 7 -> 6
+# MONITOR: t=2102000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=2117000 TICK[65]: DEC 6 -> 5
+# MONITOR: t=2133000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=2149000 TICK[66]: DEC 5 -> 4
+# MONITOR: t=2164000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=2180000 TICK[67]: DEC 4 -> 3
+# MONITOR: t=2195000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=2211000 TICK[68]: DEC 3 -> 2
+# MONITOR: t=2227000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=2242000 TICK[69]: DEC 2 -> 1
+# MONITOR: t=2258000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=2274000 TICK[70]: TIMEOUT + RELOAD
+# MONITOR: t=2289000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=2305000 TICK[71]: DEC 10 -> 9
+# MONITOR: t=2320000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=2336000 TICK[72]: DEC 9 -> 8
+# MONITOR: t=2352000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=2367000 TICK[73]: DEC 8 -> 7
+# MONITOR: t=2383000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=2399000 TICK[74]: DEC 7 -> 6
+# MONITOR: t=2414000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=2430000 TICK[75]: DEC 6 -> 5
+# MONITOR: t=2445000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=2461000 TICK[76]: DEC 5 -> 4
+# MONITOR: t=2477000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=2492000 TICK[77]: DEC 4 -> 3
+# MONITOR: t=2508000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=2524000 TICK[78]: DEC 3 -> 2
+# MONITOR: t=2539000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=2555000 TICK[79]: DEC 2 -> 1
+# MONITOR: t=2570000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=2586000 TICK[80]: TIMEOUT + RELOAD
+# MONITOR: t=2602000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=2617000 TICK[81]: DEC 10 -> 9
+# MONITOR: t=2633000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=2649000 TICK[82]: DEC 9 -> 8
+# MONITOR: t=2664000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=2680000 TICK[83]: DEC 8 -> 7
+# MONITOR: t=2695000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=2711000 TICK[84]: DEC 7 -> 6
+# MONITOR: t=2727000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=2742000 TICK[85]: DEC 6 -> 5
+# MONITOR: t=2758000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=2774000 TICK[86]: DEC 5 -> 4
+# MONITOR: t=2789000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=2805000 TICK[87]: DEC 4 -> 3
+# MONITOR: t=2820000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=2836000 TICK[88]: DEC 3 -> 2
+# MONITOR: t=2852000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=2867000 TICK[89]: DEC 2 -> 1
+# MONITOR: t=2883000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=2899000 TICK[90]: TIMEOUT + RELOAD
+# MONITOR: t=2914000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=2930000 TICK[91]: DEC 10 -> 9
+# MONITOR: t=2946000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=2961000 TICK[92]: DEC 9 -> 8
+# MONITOR: t=2977000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=2992000 TICK[93]: DEC 8 -> 7
+# MONITOR: t=3008000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=3024000 TICK[94]: DEC 7 -> 6
+# MONITOR: t=3039000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=3055000 TICK[95]: DEC 6 -> 5
+# MONITOR: t=3071000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=3086000 TICK[96]: DEC 5 -> 4
+# MONITOR: t=3102000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=3117000 TICK[97]: DEC 4 -> 3
+# MONITOR: t=3133000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=3149000 TICK[98]: DEC 3 -> 2
+# MONITOR: t=3164000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=3180000 TICK[99]: DEC 2 -> 1
+# MONITOR: t=3196000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=3211000 TICK[100]: TIMEOUT + RELOAD
+# MONITOR: t=3227000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=3242000 TICK[101]: DEC 10 -> 9
+# MONITOR: t=3258000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=3274000 TICK[102]: DEC 9 -> 8
+# MONITOR: t=3289000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=3305000 TICK[103]: DEC 8 -> 7
+# MONITOR: t=3321000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=3336000 TICK[104]: DEC 7 -> 6
+# MONITOR: t=3352000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=3367000 TICK[105]: DEC 6 -> 5
+# MONITOR: t=3383000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=3399000 TICK[106]: DEC 5 -> 4
+# MONITOR: t=3414000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=3430000 TICK[107]: DEC 4 -> 3
+# MONITOR: t=3446000 | tick=1 | WDTMR=3 | WDTTO=0
+# Time=3461000 TICK[108]: DEC 3 -> 2
+# MONITOR: t=3477000 | tick=1 | WDTMR=2 | WDTTO=0
+# Time=3492000 TICK[109]: DEC 2 -> 1
+# MONITOR: t=3508000 | tick=1 | WDTMR=1 | WDTTO=0
+# Time=3524000 TICK[110]: TIMEOUT + RELOAD
+# MONITOR: t=3539000 | tick=1 | WDTMR=10 | WDTTO=1
+# Time=3555000 TICK[111]: DEC 10 -> 9
+# MONITOR: t=3571000 | tick=1 | WDTMR=9 | WDTTO=0
+# Time=3586000 TICK[112]: DEC 9 -> 8
+# MONITOR: t=3602000 | tick=1 | WDTMR=8 | WDTTO=0
+# Time=3617000 TICK[113]: DEC 8 -> 7
+# MONITOR: t=3633000 | tick=1 | WDTMR=7 | WDTTO=0
+# Time=3649000 TICK[114]: DEC 7 -> 6
+# MONITOR: t=3664000 | tick=1 | WDTMR=6 | WDTTO=0
+# Time=3680000 TICK[115]: DEC 6 -> 5
+# MONITOR: t=3696000 | tick=1 | WDTMR=5 | WDTTO=0
+# Time=3711000 TICK[116]: DEC 5 -> 4
+# MONITOR: t=3727000 | tick=1 | WDTMR=4 | WDTTO=0
+# Time=3742000 TICK[117]: DEC 4 -> 3
+# =================================
+# Total tick     = 117
+# Total action   = 117
+# Total timeout  = 11
+# ✅ PASS: hệ thống hoạt động đúng @64MHz
+# ** Note: $finish    : tb_wdt_system.v(109)
+#    Time: 3742427 ps  Iteration: 1  Instance: /tb_wdt_system
+# End time: 23:53:41 on Apr 11,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

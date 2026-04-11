@@ -1,0 +1,66 @@
+m255
+K4
+z2
+!s99 nomlopt
+!s11f vlog 2021.2_1 2021.05, May 15 2021
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 d/home/datiuemm/Standalone-WDT/src/run_tb_time_setting
+T_opt
+Z1 !s110 1775926994
+Vc3GY;U=?4;nKG@3j7]?oF0
+04 15 4 work tb_time_setting fast 0
+=1-f83441ff57cb-69da7ed2-2bc1a-3457a
+!s124 OEM100
+o-quiet -auto_acc_if_foreign -work work +acc
+Z2 tCvgOpt 0
+n@_opt
+OL;O;2021.2_1;73
+vtb_time_setting
+R1
+!i10b 1
+!s100 b7=:@id=lnM7F]gPadg<d2
+I1PC0n50f[_lePi_=:WQG@2
+R0
+w1775926845
+8tb_time_setting.v
+Ftb_time_setting.v
+!i122 2
+L0 4 78
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+Z4 OL;L;2021.2_1;73
+r1
+!s85 0
+31
+Z5 !s108 1775926993.000000
+!s107 tb_time_setting.v|
+!s90 tb_time_setting.v|
+!i113 0
+Z6 o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R2
+vtime_setting
+!s110 1775926993
+!i10b 1
+!s100 9LGdzKf3P4Dddz2Z4FdN51
+IP>_0a^0fDUFl>o2`><64:1
+R0
+w1775926773
+8../time_setting.v
+F../time_setting.v
+!i122 1
+L0 3 29
+R3
+R4
+r1
+!s85 0
+31
+R5
+!s107 ../time_setting.v|
+!s90 ../time_setting.v|
+!i113 0
+R6
+R2

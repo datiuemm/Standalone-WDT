@@ -1,0 +1,91 @@
+# do run_tb_clk_div.do
+# QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+# Start time: 23:32:52 on Apr 11,2026
+# vlog ../clk_div.v 
+# -- Compiling module clk_div
+# 
+# Top level modules:
+# 	clk_div
+# End time: 23:32:52 on Apr 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vlog 2021.2_1 Compiler 2021.05 May 15 2021
+# Start time: 23:32:52 on Apr 11,2026
+# vlog tb_clk_div.v 
+# -- Compiling module tb_clk_div
+# 
+# Top level modules:
+# 	tb_clk_div
+# End time: 23:32:52 on Apr 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" work.tb_clk_div 
+# Start time: 23:32:52 on Apr 11,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 2021.2_1 linux_x86_64 May 15 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_clk_div(fast)
+# Loading work.clk_div(fast)
+# Time=164000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=195000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=227000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=258000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=289000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=320000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=352000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=383000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=414000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=445000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=477000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=508000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=539000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=570000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=602000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=633000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=664000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=695000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=727000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=758000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=789000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=820000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=852000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=883000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=914000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=945000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=977000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=1008000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1039000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1070000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1102000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=1133000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1164000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1195000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1227000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=1258000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1289000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1320000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1352000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=1383000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1414000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1445000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1477000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=1508000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1539000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1570000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1602000 | div=00 | tick_period=32 ns | freq=31.250000 MHz
+# Time=1633000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# Time=1664000 | div=00 | tick_period=31 ns | freq=32.258065 MHz
+# ** Note: $finish    : tb_clk_div.v(55)
+#    Time: 36619531 ps  Iteration: 2  Instance: /tb_clk_div
+# End time: 23:32:53 on Apr 11,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
