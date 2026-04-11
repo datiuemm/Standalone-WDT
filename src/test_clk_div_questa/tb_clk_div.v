@@ -8,7 +8,7 @@ module tb_clk_div;
     reg [1:0] div;
     wire tick;
 
-    // DUT
+    
     clk_div uut (
         .clk(clk),
         .rst_n(rst_n),
@@ -16,11 +16,11 @@ module tb_clk_div;
         .tick(tick)
     );
 
-    // Clock generation
+    
     initial clk = 0;
     always #7.8125 clk = ~clk;
 
-    // Frequency checker
+    
     real t_prev, t_now, period;
 
     always @(posedge tick) begin
@@ -34,7 +34,7 @@ module tb_clk_div;
         end
     end
 
-    // Stimulus
+    
     initial begin
         $dumpfile("tb_clk_div.vcd");
         $dumpvars(0, tb_clk_div);

@@ -1,11 +1,11 @@
-# Compile
+
 vlib work
 vlog ../clk_div.v tb_clk_div.v
 
-# Simulate
+
 vsim -voptargs=+acc work.tb_clk_div
 
-# Waveform
+
 add wave -divider "CLOCK"
 add wave sim:/tb_clk_div/clk
 
@@ -19,5 +19,5 @@ add wave sim:/tb_clk_div/tick
 add wave -divider "INTERNAL"
 add wave sim:/tb_clk_div/uut/cnt
 
-# Run
+
 run -all

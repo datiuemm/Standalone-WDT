@@ -14,7 +14,7 @@ module tb_wdt_system;
 
     localparam WDTLOAD = 10;
 
-    // ================= DUT =================
+    
     clk_div u_clk_div (
         .clk(clk),
         .rst_n(rst_n),
@@ -32,11 +32,11 @@ module tb_wdt_system;
         .WDTTO(WDTTO)
     );
 
-    // ================= CLOCK 64MHz =================
+    
     initial clk = 0;
-    always #7.8125 clk = ~clk; // 64 MHz
+    always #7.8125 clk = ~clk; 
 
-    // ================= CHECKER =================
+    
     reg tick_d;
     reg [31:0] prev_WDTMR;
 
@@ -50,7 +50,7 @@ module tb_wdt_system;
         rst_n = 0;
         WDTEN = 1;
         WDTFEED = 0;
-        div = 2'b00; // tick nhanh nhất (32MHz)
+        div = 2'b00; 
 
         #50 rst_n = 1;
 
@@ -61,18 +61,18 @@ module tb_wdt_system;
         action_count = 0;
         timeout_count = 0;
 
-        // chạy đủ dài
+        
         repeat (120) begin
             @(posedge clk);
 
-            // detect rising edge tick
+            
             if (tick && !tick_d) begin
                 tick_count = tick_count + 1;
 
-                // đợi 1 cycle để WDT update
+                
                 @(posedge clk);
 
-                // ===== CHECK =====
+                
                 if (u_wdt.WDTMR == prev_WDTMR - 1) begin
                     action_count = action_count + 1;
                     $display("Time=%0t TICK[%0d]: DEC %0d -> %0d",
@@ -95,21 +95,21 @@ module tb_wdt_system;
             tick_d <= tick;
         end
 
-        // ================= SUMMARY =================
+        
         $display("=================================");
         $display("Total tick     = %0d", tick_count);
         $display("Total action   = %0d", action_count);
         $display("Total timeout  = %0d", timeout_count);
 
         if (action_count == tick_count)
-            $display("✅ PASS: hệ thống hoạt động đúng @64MHz");
+            $display("✅ PASS: system works correctly @64MHz");
         else
             $display("❌ FAIL: mismatch tick vs action");
 
         $finish;
     end
 
-    // ================= MONITOR =================
+    
     always @(posedge clk) begin
         if (tick)
             $display("MONITOR: t=%0t | tick=1 | WDTMR=%0d | WDTTO=%b",

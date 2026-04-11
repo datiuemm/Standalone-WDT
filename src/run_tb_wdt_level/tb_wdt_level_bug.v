@@ -43,12 +43,12 @@ module tb_wdt_level_bug;
         repeat (5) begin
             tick = 1;
 
-            // theo dõi trong lúc tick HIGH
+            
             repeat (5) begin
                 @(posedge clk);
                 if (dut.WDTMR < prev_WDTMR) begin
                     dec_count = dec_count + 1;
-                    $display("Time=%0t BUG: WDTMR giảm! %0d -> %0d",
+                    $display("Time=%0t BUG: WDTMR decreased! %0d -> %0d",
                         $time, prev_WDTMR, dut.WDTMR);
                 end
                 prev_WDTMR = dut.WDTMR;
@@ -61,7 +61,7 @@ module tb_wdt_level_bug;
         $display("Total decrement while tick HIGH = %0d", dec_count);
 
         if (dec_count > 5) begin
-            $display("❌ FAIL: bị decrement nhiều lần khi tick=1");
+            $display("❌ FAIL: decremented multiple times when tick=1");
         end else begin
             $display("✅ PASS");
         end

@@ -45,7 +45,7 @@ module tb_wdt_pulse_ok;
         pulse_count = 0;
 
         repeat (10) begin
-            // tạo pulse 1 cycle
+            
             @(posedge clk);
             tick = 1;
             pulse_count = pulse_count + 1;
@@ -53,16 +53,16 @@ module tb_wdt_pulse_ok;
             @(posedge clk);
             tick = 0;
 
-            // check sau pulse
+            
             @(posedge clk);
 
-            // CASE 1: decrement bình thường
+            
             if (dut.WDTMR == prev_WDTMR - 1) begin
                 dec_count = dec_count + 1;
                 $display("Time=%0t OK: decrement %0d -> %0d",
                     $time, prev_WDTMR, dut.WDTMR);
             end
-            // CASE 2: timeout → reload
+            
             else if (prev_WDTMR == 1 && dut.WDTMR == WDTLOAD) begin
                 dec_count = dec_count + 1;
                 $display("Time=%0t OK: TIMEOUT + RELOAD %0d -> %0d",
@@ -80,9 +80,9 @@ module tb_wdt_pulse_ok;
             pulse_count, dec_count);
 
         if (dec_count == pulse_count) begin
-            $display("✅ PASS: behavior đúng (decrement + reload)");
+            $display("✅ PASS: correct behavior (decrement + reload)");
         end else begin
-            $display("❌ FAIL: sai số lần xử lý");
+            $display("❌ FAIL: incorrect processing count");
         end
 
         $finish;

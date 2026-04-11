@@ -15,7 +15,7 @@ module tb_clk_div;
         .tick(tick)
     );
 
-    // 64MHz → ~15.625ns
+    
     initial clk = 0;
     always #7.8125 clk = ~clk;
 
