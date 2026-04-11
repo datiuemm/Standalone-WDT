@@ -1,6 +1,4 @@
 
-
-`timescale          1ns/1ps
 `default_nettype    none
 
 module WDT32_core (
@@ -11,7 +9,7 @@ module WDT32_core (
 		input wire			WDTFEED,
 
 		output reg         WDTTO, //TimeOut
-		output reg [31:0]   WDTMR //Timer
+		//output reg [31:0]   WDTMR //Timer
 
 );
 
