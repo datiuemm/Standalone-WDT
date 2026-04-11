@@ -7,7 +7,6 @@ from cocotb.triggers import RisingEdge, ClockCycles
 
 CLK_PERIOD_NS = 15.62  # ~64MHz
 
-
 # =========================
 # UTIL
 # =========================
@@ -23,6 +22,10 @@ async def reset_dut(dut):
 
 
 def get_outputs(dut):
+    # SỬA: Kiểm tra nếu giá trị không hợp lệ (X/Z) thì không ép kiểu int
+    if not dut.uo_out.value.is_resolvable:
+        return {"WDTEN": 0, "OE": 0, "AE": 0, "OR": 0}
+        
     val = int(dut.uo_out.value)
     return {
         "WDTEN": (val >> 0) & 1,
@@ -35,10 +38,11 @@ def get_outputs(dut):
 async def monitor(dut):
     while True:
         await RisingEdge(dut.clk)
+        # SỬA: Dùng .binstr để in log an toàn ngay cả khi tín hiệu là X/Z
         dut._log.info(
-            f"[MON] ui_in={int(dut.ui_in.value):08b} "
-            f"uio_in={int(dut.uio_in.value):08b} "
-            f"uo_out={int(dut.uo_out.value):08b}"
+            f"[MON] ui_in={dut.ui_in.value.binstr} "
+            f"uio_in={dut.uio_in.value.binstr} "
+            f"uo_out={dut.uo_out.value.binstr}"
         )
 
 

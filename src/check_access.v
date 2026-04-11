@@ -26,14 +26,14 @@ module check_access (
     reg [6:0] fib_prev, fib;
     wire [7:0] fib_sum;
 
-    assign fib_sum = fib + fib_prev;
+    assign fib_sum = {1'b0, fib} + {1'b0, fib_prev};
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             fib_prev <= 7'd0;
             fib      <= 7'd1;
         end else begin
-            if (fib_sum > 7'd89) begin
+            if (fib_sum > 8'd89) begin
                 fib_prev <= 7'd0;
                 fib      <= 7'd1;
             end else begin
