@@ -5,7 +5,7 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, ClockCycles
 
-CLK_PERIOD_NS = 15.625  # ~64MHz
+CLK_PERIOD_NS = 15.62  # ~64MHz
 
 
 # =========================
