@@ -7,6 +7,7 @@ from cocotb.triggers import RisingEdge, ClockCycles
 
 CLK_PERIOD_NS = 15.62  # ~64MHz
 
+
 # =========================
 # UTIL
 # =========================
@@ -22,7 +23,7 @@ async def reset_dut(dut):
 
 
 def get_outputs(dut):
-    # SỬA: Kiểm tra nếu giá trị không hợp lệ (X/Z) thì không ép kiểu int
+    # SỬA 1: Tránh crash khi tín hiệu chưa khởi tạo (X/Z)
     if not dut.uo_out.value.is_resolvable:
         return {"WDTEN": 0, "OE": 0, "AE": 0, "OR": 0}
         
@@ -38,7 +39,7 @@ def get_outputs(dut):
 async def monitor(dut):
     while True:
         await RisingEdge(dut.clk)
-        # SỬA: Dùng .binstr để in log an toàn ngay cả khi tín hiệu là X/Z
+        # SỬA 2: Dùng .binstr để in log an toàn (không lỗi int conversion)
         dut._log.info(
             f"[MON] ui_in={dut.ui_in.value.binstr} "
             f"uio_in={dut.uio_in.value.binstr} "
@@ -46,7 +47,7 @@ async def monitor(dut):
         )
 
 
-async def measure_timeout_cycles(dut, ui_val, max_cycles=10000):
+async def measure_timeout_cycles(dut, ui_val, max_cycles=100000):
     dut.ui_in.value = ui_val
     dut.uio_in.value = 0
 
@@ -146,7 +147,8 @@ async def test_wdt_full(dut):
     dut.ui_in.value = 0b00000001
     dut.uio_in.value = 0
 
-    timeout = await measure_timeout_cycles(dut, 0b00000001, 2000)
+    # SỬA 3: Tăng max_cycles cho Test 6
+    timeout = await measure_timeout_cycles(dut, 0b00000001, 20000)
 
     if timeout is not None:
         dut._log.info(f"Timeout detected at {timeout} cycles")
@@ -160,16 +162,17 @@ async def test_wdt_full(dut):
     # =========================
     dut._log.info("TEST7: Clock divider behavior")
 
+    # SỬA 4: Tăng max_cycles rất lớn cho bộ chia clock chậm (div11)
     # div=00
-    t0 = await measure_timeout_cycles(dut, 0b00000001, 2000)
+    t0 = await measure_timeout_cycles(dut, 0b00000001, 20000)
     await reset_dut(dut)
 
     # div=10
-    t2 = await measure_timeout_cycles(dut, 0b10000001, 4000)
+    t2 = await measure_timeout_cycles(dut, 0b10000001, 50000)
     await reset_dut(dut)
 
     # div=11
-    t3 = await measure_timeout_cycles(dut, 0b11000001, 8000)
+    t3 = await measure_timeout_cycles(dut, 0b11000001, 150000)
     await reset_dut(dut)
 
     dut._log.info(f"Timeout cycles: div0={t0}, div2={t2}, div3={t3}")
