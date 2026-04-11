@@ -15,6 +15,7 @@ module WDT32_core (
 
 	//assign	WDTTO = WDTEN & (WDTMR == 32'd0);
 	// WDTimer
+	reg [31:0]   WDTMR;
 	always @(posedge clk or negedge rst_n)
 	begin
 		if(!rst_n) begin
