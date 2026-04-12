@@ -19,21 +19,26 @@ module WDT32_core (
 reg [31:0]   WDTMR;
 always @(posedge clk or negedge rst_n) begin
     if(!rst_n) begin
-        WDTMR <= WDTLOAD;   // fix
+        WDTMR <= 32'd0;   // fix: reset constant
         WDTTO <= 1'b0;
     end
-    else if (tick) begin
-        if(WDTEN == 1'b0)
-            WDTMR <= WDTLOAD;
-        else if (WDTFEED == 1'b1)
-            WDTMR <= WDTLOAD;
-        else if(WDTMR == 32'd1) begin
-            WDTMR <= WDTLOAD;
-            WDTTO <= 1'b1;
+    else begin
+        if (tick) begin
+            if(WDTEN == 1'b0)
+                WDTMR <= WDTLOAD;
+            else if (WDTFEED == 1'b1)
+                WDTMR <= WDTLOAD;
+            else if(WDTMR == 32'd1) begin
+                WDTMR <= WDTLOAD;
+                WDTTO <= 1'b1;
+            end
+            else begin
+                WDTMR <= WDTMR - 1;
+                WDTTO <= 1'b0;
+            end
         end
         else begin
-            WDTMR <= WDTMR - 1;
-            WDTTO <= 1'b0;
+            WDTTO <= 1'b0; // tránh latch behavior
         end
     end
 end

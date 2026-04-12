@@ -17,4 +17,4 @@ TBD
 
 ## External hardware
 
-TBD
+All built-in, we are all in-house, no need to outsource, because we are strong enough
