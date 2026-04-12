@@ -75,10 +75,9 @@ Password used when password mode is enabled.
 ### Fixed Password (PWD_SEL = 01)
 - Default password: 1010_110
 - Fibonacci sequence password: Start with 0 and 1, if last password is 89, it will return 1
+ 
 
-## How to test
-
-## How to test
+## How to test  
 
 The design is verified using Cocotb-based simulation. The testbench validates reset behavior, watchdog enable, timeout operation, password protection modes, and feed functionality.
 
