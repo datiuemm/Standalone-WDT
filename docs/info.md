@@ -74,7 +74,7 @@ Password used when password mode is enabled.
 
 ### Fixed Password (PWD_SEL = 01)
 - Default password: 1010_110
-- Fibonacci sequence password: Start with 1 and 2, if last password is 89, it will return 1
+- Fibonacci sequence password: Start with 0 and 1, if last password is 89, it will return 1
 
 ## How to test
 

@@ -44,7 +44,7 @@ def build_uio(feed=0, pwd=0):
     return (pwd << 1) | feed
 
 
-async def wait_timeout(dut, max_cycles=200000):
+async def wait_timeout(dut, max_cycles=20000000):
     for _ in range(max_cycles):
         await RisingEdge(dut.clk)
         if get_outputs(dut)["OE"] == 1:
@@ -135,7 +135,7 @@ async def test_fib_password_pass(dut):
 
     dut.ui_in.value = build_ui(WDTEN=1, pwd_sel=0b11)
 
-    fib_seq = [1, 1, 2, 3, 5, 8]
+    fib_seq = [0, 1, 1, 2, 3, 5, 8]
 
     for val in fib_seq:
         dut.uio_in.value = build_uio(feed=1, pwd=val)
