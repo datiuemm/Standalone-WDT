@@ -139,9 +139,12 @@ async def test_fib_password_pass(dut):
 
     for val in fib_seq:
         dut.uio_in.value = build_uio(feed=1, pwd=val)
-        await ClockCycles(dut.clk, 3)
+
+        await RisingEdge(dut.clk)
+        await RisingEdge(dut.clk)   # allow fib settle
 
         out = get_outputs(dut)
+
         assert out["AE"] == 0, f"Fib {val} should pass"
         assert out["OR"] == 0
 
