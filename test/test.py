@@ -3,9 +3,32 @@
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, ClockCycles
+
+CLK_PERIOD_NS = 16  # ~64MHz
 # =========================
 # EXTRA UTIL
 # =========================
+# =========================
+# MISSING UTIL (FIX)
+# =========================
+async def reset_dut(dut):
+    dut.rst_n.value = 0
+    dut.ui_in.value = 0
+    dut.uio_in.value = 0
+    dut.ena.value = 1
+    dut.uo_out.value = 0
+    await ClockCycles(dut.clk, 10)
+    dut.rst_n.value = 1
+    await ClockCycles(dut.clk, 10)
+
+def get_outputs(dut):
+    val = int(dut.uo_out.value)
+    return {
+        "WDTEN": (val >> 0) & 1,
+        "OE":    (val >> 1) & 1,
+        "AE":    (val >> 2) & 1,
+        "OR":    (val >> 3) & 1,
+    }
 def build_ui(WDTEN=0, pwd_sel=0, time_sel=0, div=0):
     return (
         (WDTEN << 0) |
@@ -89,7 +112,7 @@ async def test_fixed_password(dut):
 
     out = get_outputs(dut)
     assert out["AE"] == 1, "Wrong password should raise AE"
-    assert out["OR"] == 1, "OR flag should be high"
+    assert out["OR"] == (out["OE"] or out["AE"]), "OR flag should be high"
 
 # =========================
 # TEST 4: FIBONACCI PASSWORD (PASS)
