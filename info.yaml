@@ -27,34 +27,34 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "Enable WDT"
-  ui[1]: "Password Setting"
-  ui[2]: "Password Setting"
-  ui[3]: "Time Setting"
-  ui[4]: "Time Setting"
-  ui[5]: "Time Setting"
-  ui[6]: "Clock Setting"
-  ui[7]: "Clock Setting"
+  ui[0]: "WDTEN - Enable Watchdog Timer"
+  ui[1]: "PWD_SEL[0] - Password mode select bit 0"
+  ui[2]: "PWD_SEL[1] - Password mode select bit 1"
+  ui[3]: "TIME_SEL[0] - Timeout selection bit 0"
+  ui[4]: "TIME_SEL[1] - Timeout selection bit 1"
+  ui[5]: "TIME_SEL[2] - Timeout selection bit 2"
+  ui[6]: "DIV[0] - Clock divider select bit 0"
+  ui[7]: "DIV[1] - Clock divider select bit 1"
 
   # Outputs
-  uo[0]: "WDT Enabled"
-  uo[1]: "Overflow Error"
-  uo[2]: "Accesss Error"
-  uo[3]: "Error"
+  uo[0]: "WDTEN status (mirrored input)"
+  uo[1]: "OE - Timeout event (Watchdog expired)"
+  uo[2]: "AE - Access error (wrong password)"
+  uo[3]: "OE OR AE - Combined error flag"
   uo[4]: ""
   uo[5]: ""
   uo[6]: ""
   uo[7]: ""
 
-  # Bidirectional pins
-  uio[0]: "Feed"
-  uio[1]: "Password"
-  uio[2]: "Password"
-  uio[3]: "Password"
-  uio[4]: "Password"
-  uio[5]: "Password"
-  uio[6]: "Password"
-  uio[7]: "Password"
+  # Bidirectional pins (used as inputs only)
+  uio[0]: "FEED - Feed watchdog signal"
+  uio[1]: "PWD[0] - Password bit 0"
+  uio[2]: "PWD[1] - Password bit 1"
+  uio[3]: "PWD[2] - Password bit 2"
+  uio[4]: "PWD[3] - Password bit 3"
+  uio[5]: "PWD[4] - Password bit 4"
+  uio[6]: "PWD[5] - Password bit 5"
+  uio[7]: "PWD[6] - Password bit 6"
 
 # Do not change!
 yaml_version: 6
