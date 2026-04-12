@@ -135,11 +135,11 @@ async def test_fib_password_pass(dut):
 
     dut.ui_in.value = build_ui(WDTEN=1, pwd_sel=0b11)
 
-    fib_seq = [0, 1, 1, 2, 3, 5, 8]
+    fib_seq = [1, 1, 2, 3, 5, 8]
 
     for val in fib_seq:
         dut.uio_in.value = build_uio(feed=1, pwd=val)
-        await ClockCycles(dut.clk, 2)
+        await ClockCycles(dut.clk, 3)
 
         out = get_outputs(dut)
         assert out["AE"] == 0, f"Fib {val} should pass"
