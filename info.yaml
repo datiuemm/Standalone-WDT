@@ -1,6 +1,6 @@
 # Tiny Tapeout project information
 project:
-  title:        "Configurable WDT"      # Project title
+  title:        "IEEE Configurable WDT"      # Project title
   author:       "datdt"      # Your name
   discord:      "none"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "A configurable WDT 32 bit "      # One line description of what your project does
