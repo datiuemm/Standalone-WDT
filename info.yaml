@@ -1,8 +1,8 @@
 # Tiny Tapeout project information
 project:
   title:        "IEEE Configurable WDT"      # Project title
-  author:       "datdt"      # Your name
-  discord:      "none"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  author:       "Dat Dinh Trong"      # Your name
+  discord:      "datiuemm"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "A configurable WDT 32 bit "      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     64000000       # Clock frequency in Hz (or 0 if not applicable)
